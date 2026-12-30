@@ -1,7 +1,7 @@
 #!/bin/bash
 set -e
-source venv/bin/activate
-export JOBRADAR_HOME=/Users/keithtkh/Work/baystart/web-baystart/jobradar_data
+#source venv/bin/activate
+#export JOBRADAR_HOME=/Users/keithtkh/Work/baystart/web-baystart/jobradar_data
 
 cd job-scraper
 python main.py --source gov_hk --keyword 'graduate' --pages 3 --detail
@@ -20,4 +20,4 @@ jobradar update
 python gba_to_jobs.py
 mv gba_jobs.json output/ 2>/dev/null || true
 python merge.py
-cp jobs.json /Users/keithtkh/Work/baystart/ios-app-baystart/ios-app-baystart/jobs.json
+#cp jobs.json /Users/keithtkh/Work/baystart/ios-app-baystart/ios-app-baystart/jobs.json
