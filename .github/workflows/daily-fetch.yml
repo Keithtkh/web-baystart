@@ -3,14 +3,14 @@ name: Daily Job Fetch
 on:
   schedule:
     - cron: '0 22 * * *'  # UTC 22:00 = Hong Kong time 06:00 next day
-  workflow_dispatch:  # Allow manual trigger for testing
+  workflow_dispatch:
 
 permissions:
-  contents: write  # Required to commit files back to the repository
+  contents: write
 
 jobs:
   fetch:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
 
@@ -22,7 +22,7 @@ jobs:
         run: pip install -r requirements.txt
 
       - name: Install Playwright browsers
-        run: python -m playwright install --with-deps
+        run: python -m playwright install --with-deps chromium
 
       - name: Run fetch script
         run: bash update_jobs.sh
@@ -31,6 +31,6 @@ jobs:
         run: |
           git config user.name "GitHub Actions"
           git config user.email "actions@github.com"
-          git add jobs.json
+          git add job-scraper/jobs.json
           git diff --cached --quiet || git commit -m "Daily job update"
           git push

@@ -8,9 +8,10 @@ python main.py --source gov_hk --keyword 'graduate' --pages 3 --detail
 sleep 10
 python main.py --source gov_hk --keyword '畢業生' --pages 3 --detail
 sleep 10
-python main.py --source moovup --keyword 'graduate' --pages 3 --detail
+# Moovup may be blocked on GitHub Actions — don't abort if it fails
+python main.py --source moovup --keyword 'graduate' --pages 3 || echo "moovup failed, continuing"
 sleep 10
-python main.py --source moovup --keyword '畢業生' --pages 3 --detail
+python main.py --source moovup --keyword '畢業生' --pages 3 || echo "moovup failed, continuing"
 sleep 10
 python main.py --source jobsdb --keyword 'graduate' --pages 3 --detail
 sleep 10
