@@ -31,7 +31,7 @@ def normalize(items):
             "location": ", ".join(cities),
             "url": item.get("url", ""),
             "source": "gba",
-            "posted_date": item.get("publish_at"),
+            "posted_date": item.get("publish_at") or item.get("first_seen", "")[:10],
         })
     return jobs
 
